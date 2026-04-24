@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counsel — Find Your Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --paper: #f5f1e8;
+    --paper-warm: #ede6d3;
+    --accent: #c8553d;
+    --accent-deep: #8b3a26;
+    --gold: #b8935a;
+    --sage: #6b7d5a;
+    --muted: #6b6258;
+    --line: rgba(26, 24, 20, 0.12);
+    --line-strong: rgba(26, 24, 20, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184, 147, 90, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(200, 85, 61, 0.06) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* HEADER */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(245, 241, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-style: italic;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .logo-mark {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    transform: translateY(-2px);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  nav a:hover, nav a.active {
+    border-bottom-color: var(--accent);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+  }
+
+  .user-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+  }
+
+  .user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 12px;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent-deep);
+  }
+
+  .stats {
+    display: flex;
+    gap: 28px;
+    align-items: end;
+  }
+
+  .stat {
+    text-align: right;
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* FILTERS */
+  .filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .filter-chip {
+    padding: 8px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+  .filter-chip:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .filter-chip.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  /* CARDS */
+  .card-stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px -20px rgba(26, 24, 20, 0.18);
+    border-color: var(--line-strong);
+  }
+
+  .card.shortlisted::after {
+    content: "Shortlisted";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--sage);
+    color: var(--paper);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .card.passed {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+
+  .card-top {
+    padding: 24px 24px 18px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+
+  .card-name {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .card-body {
+    padding: 18px 24px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card-tagline {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink);
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 9px;
+    background: rgba(26, 24, 20, 0.06);
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta-value {
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  .card-actions {
+    display: flex;
+    border-top: 1px solid var(--line);
+  }
+
+  .card-action {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .card-action:hover {
+    color: var(--ink);
+    background: rgba(26, 24, 20, 0.04);
+  }
+  .card-action.shortlist:hover {
+    color: var(--sage);
+  }
+  .card-action.pass:hover {
+    color: var(--accent-deep);
+  }
+  .card-action + .card-action {
+    border-left: 1px solid var(--line);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: sticky;
+    top: 100px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 32px 28px;
+    overflow: hidden;
+    position: sticky;
+  }
+
+  .sidebar-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+  }
+  .sidebar-sub {
+    font-size: 12px;
+    color: rgba(245, 241, 232, 0.6);
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .shortlist-empty {
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    color: rgba(245, 241, 232, 0.5);
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid rgba(245, 241, 232, 0.15);
+    border-bottom: 1px solid rgba(245, 241, 232, 0.15);
+  }
+
+  .shortlist-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(245, 241, 232, 0.1);
+    align-items: center;
+  }
+
+  .shortlist-item .avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .shortlist-name {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .shortlist-role {
+    font-size: 11px;
+    color: rgba(245, 241, 232, 0.6);
+    margin-top: 2px;
+  }
+
+  .shortlist-remove {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: rgba(245, 241, 232, 0.5);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px 8px;
+    transition: color 0.2s;
+  }
+  .shortlist-remove:hover { color: var(--accent); }
+
+  .reach-out-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--accent);
+    color: var(--paper);
+    border: none;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reach-out-btn:hover:not(:disabled) {
+    background: var(--accent-deep);
+    transform: translateY(-1px);
+  }
+  .reach-out-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 24, 20, 0.75);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal {
+    background: var(--paper);
+    max-width: 760px;
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    animation: slideUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(26, 24, 20, 0.08);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 2;
+  }
+  .modal-close:hover { background: rgba(26, 24, 20, 0.15); }
+
+  .modal-header {
+    padding: 48px 48px 32px;
+    background: var(--paper-warm);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .modal-top {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .modal .avatar {
+    width: 88px;
+    height: 88px;
+    font-size: 34px;
+  }
+
+  .modal-name {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+
+  .modal-title {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .modal-tagline {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--ink);
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  .modal-body {
+    padding: 36px 48px 48px;
+  }
+
+  .modal-section {
+    margin-bottom: 32px;
+  }
+  .modal-section:last-child { margin-bottom: 0; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-content {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .engagement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .engagement-item {
+    background: var(--paper);
+    padding: 18px;
+  }
+  .engagement-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .engagement-value {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    padding: 24px 48px;
+    border-top: 1px solid var(--line);
+    background: var(--paper-warm);
+  }
+
+  .btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 3px;
+  }
+  .btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-deep);
+    border-color: var(--accent-deep);
+  }
+
+  /* MESSAGE COMPOSER */
+  .composer {
+    padding: 36px 48px 0;
+  }
+
+  .composer-meta {
+    background: var(--paper-warm);
+    padding: 16px 20px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .composer-meta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .composer label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .composer input,
+  .composer textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--ink);
+    border-radius: 3px;
+    margin-bottom: 20px;
+    resize: vertical;
+    transition: border-color 0.2s;
+  }
+  .composer input:focus,
+  .composer textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .composer textarea {
+    min-height: 140px;
+    line-height: 1.55;
+  }
+
+  /* SUCCESS STATE */
+  .success {
+    padding: 64px 48px;
+    text-align: center;
+  }
+  .success-mark {
+    width: 64px;
+    height: 64px;
+    background: var(--sage);
+    color: var(--paper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 28px;
+  }
+  .success-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .success-body {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.5;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 24px;
+    border-radius: 3px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    z-index: 200;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast-mark {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .toast-mark.sage { background: var(--sage); }
+
+  /* RESPONSIVE */
+  @media (max-width: 980px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      position: static;
+    }
+    .page-header {
+      grid-template-columns: 1fr;
+    }
+    .stats { justify-content: flex-start; }
+    .stat { text-align: left; }
+    main { padding: 32px 20px 60px; }
+    .header-inner { padding: 14px 20px; }
+    nav { display: none; }
+    .modal-header, .modal-body, .modal-actions, .composer { padding-left: 28px; padding-right: 28px; }
+    .modal-name { font-size: 30px; }
+    .engagement-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" style="text-decoration:none;color:inherit" class="logo">
+      <span class="logo-mark"></span>
+      Counsel
+    </a>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#" class="active">Browse</a></li>
+        <li><a href="/dashboard/">Advisor View</a></li>
+        <li><a href="/#early-access">Early Access</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="user-pill">
+        <div class="user-avatar">M</div>
+        <span>Maya, Brightleaf Co.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-header">
+    <div>
+      <div class="eyebrow">Discover · 247 advisors matched to your profile</div>
+      <h1 class="title">Build a board of <em>quiet experts</em>.</h1>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="shortlistCount">0</div>
+        <div class="stat-label">Shortlisted</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Open Convos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <span class="filter-label">Filter</span>
+    <button class="filter-chip active" data-filter="all">All</button>
+    <button class="filter-chip" data-filter="finance">Finance</button>
+    <button class="filter-chip" data-filter="growth">Growth & Sales</button>
+    <button class="filter-chip" data-filter="ops">Operations</button>
+    <button class="filter-chip" data-filter="product">Product</button>
+    <button class="filter-chip" data-filter="legal">Legal</button>
+    <button class="filter-chip" data-filter="equity">Equity-only</button>
+    <button class="filter-chip" data-filter="cash">Cash retainer</button>
+  </div>
+
+  <div class="grid">
+    <div class="card-stack" id="cardStack"></div>
+
+    <aside class="sidebar">
+      <div class="sidebar-title">Your Shortlist</div>
+      <div class="sidebar-sub">Review · Compare · Reach out</div>
+      <div id="shortlistList"></div>
+      <button class="reach-out-btn" id="reachOutBtn" disabled>Reach Out to All</button>
+    </aside>
+  </div>
+
+</main>
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="toast-mark" id="toastMark"></div>
+  <span id="toastText"></span>
+</div>
+
+<script>
+  const advisors = [
+    {
+      id: 1,
+      name: "Eleanor Chen",
+      title: "Former CFO, Patagonia · 22 years finance leadership",
+      tagline: "I help founder-led businesses get financially boring — predictable cash, clean books, no surprises.",
+      categories: ["finance", "ops"],
+      tags: ["CPG", "Bootstrap", "Cash flow", "Series A→B"],
+      compType: "cash",
+      avatarColor: "#8b3a26",
+      experience: "22 yrs",
+      timeCommit: "4 hrs/mo",
+      rate: "$2,500/mo retainer",
+      bio: "I spent 22 years in finance leadership at growing consumer brands, including 9 years as CFO of Patagonia. I've taken three companies through IPO readiness and helped a dozen others either avoid raising or raise on better terms. I'm allergic to spreadsheet theater. I want to help founders who are tired of guessing about their numbers and want to make decisions from a place of clarity.",
+      idealFit: "Consumer brands $2M–$50M revenue. Founders who want to grow without venture pressure. Companies considering their first CFO hire who need a 6-month bridge.",
+      engagement: {
+        format: "Monthly 90-min strategy session + async Slack",
+        cadence: "Monthly + ad-hoc for fundraising",
+        comp: "$2,500/mo cash retainer, 12-mo minimum"
+      },
+      previousBoards: "Currently advises 4 companies. References from each available on request."
+    },
+    {
+      id: 2,
+      name: "Marcus Okafor",
+      title: "Built & sold 3 SaaS companies · ex-Stripe, ex-Twilio",
+      tagline: "I'm the person you call before you write the term sheet, not after.",
+      categories: ["growth", "product"],
+      tags: ["B2B SaaS", "PLG", "Pricing", "Fundraising"],
+      compType: "equity",
+      avatarColor: "#c8553d",
+      experience: "15 yrs",
+      timeCommit: "6-8 hrs/mo",
+      rate: "0.25–0.5% equity",
+      bio: "Three exits, two of them quietly successful, one of them brutally instructive. I led growth at Twilio in the early days and sat on the founding team of a billing platform that sold to Stripe. I now spend my time helping early-stage SaaS founders avoid the seven mistakes I made. I keep my advisor count to five at any given time so I can actually pay attention.",
+      idealFit: "Pre-seed to Series A B2B SaaS founders. Especially good with technical founders who need help on go-to-market. I'm not the right call if you want a name on your deck — I'm the right call if you want someone in the trenches.",
+      engagement: {
+        format: "Bi-weekly 60-min calls + open inbox",
+        cadence: "Twice monthly + on-demand",
+        comp: "0.25%–0.5% equity, 4-yr vest, 1-yr cliff"
+      },
+      previousBoards: "5 active advisory roles. Past advisees include 2 Y Combinator companies."
+    },
+    {
+      id: 3,
+      name: "Priya Raman",
+      title: "Operations leader · scaled 3 companies past $100M",
+      tagline: "Operations is where good ideas go to die. My job is to keep yours alive.",
+      categories: ["ops", "growth"],
+      tags: ["Marketplace", "Logistics", "Hiring", "Scale-up"],
+      compType: "cash",
+      avatarColor: "#6b7d5a",
+      experience: "18 yrs",
+      timeCommit: "5 hrs/mo",
+      rate: "$3,000/mo + .1% equity",
+      bio: "I built operations from scratch at three companies that crossed $100M in revenue. I'm a builder of org charts, hiring plans, and the unglamorous systems nobody tweets about. I'm particularly good at the awkward stage between 15 and 50 employees, where most founders accidentally break their own company.",
+      idealFit: "Founders between 10 and 60 employees. Companies where the founder is still doing too much and knows it. Marketplaces and logistics businesses welcome.",
+      engagement: {
+        format: "Monthly half-day on-site or deep call",
+        cadence: "Monthly + Slack access",
+        comp: "$3,000/mo retainer + 0.1% equity"
+      },
+      previousBoards: "3 advisory boards (one CPG, one logistics, one marketplace)."
+    },
+    {
+      id: 4,
+      name: "James Whitford",
+      title: "30-year corporate attorney · ex-General Counsel, Unilever NA",
+      tagline: "Most legal problems are business problems wearing a costume.",
+      categories: ["legal", "ops"],
+      tags: ["Contracts", "M&A", "Governance", "IP"],
+      compType: "cash",
+      avatarColor: "#1a1814",
+      experience: "30 yrs",
+      timeCommit: "3 hrs/mo",
+      rate: "$1,800/mo retainer",
+      bio: "Three decades of in-house legal work, twelve of them as General Counsel for Unilever's North American operations. I've negotiated everything from $4 acquisitions to $400M acquisitions. I'm now in semi-retirement, which means I take on three advisory roles and play a lot of golf. I'm useful to founders who don't yet need a full-time lawyer but want a sane voice when contracts and term sheets land in their inbox.",
+      idealFit: "Companies pre-General Counsel hire. Founders facing their first big customer contract, M&A conversation, or partnership deal.",
+      engagement: {
+        format: "On-call legal sounding board + monthly review",
+        cadence: "As-needed + monthly check-in",
+        comp: "$1,800/mo flat retainer"
+      },
+      previousBoards: "Currently 2 advisory roles, 1 board seat at a private company."
+    },
+    {
+      id: 5,
+      name: "Sofia Restrepo",
+      title: "Brand & creative director · built 2 unicorn brands",
+      tagline: "Your brand isn't your logo. It's the thing customers say about you when you're not in the room.",
+      categories: ["growth", "product"],
+      tags: ["Brand", "DTC", "Storytelling", "Creative"],
+      compType: "equity",
+      avatarColor: "#b8935a",
+      experience: "14 yrs",
+      timeCommit: "4 hrs/mo",
+      rate: "0.3% equity",
+      bio: "I led brand and creative at two consumer companies that crossed billion-dollar valuations. I'm not a designer for hire — I help founders understand what their brand actually stands for and how to make every decision from finance to hiring reflect that. I work best with founders who care about the long game and don't want a generic playbook.",
+      idealFit: "Consumer companies (DTC, hospitality, food, wellness) at the stage where the founder's voice is starting to scale beyond them. Pre-Series B.",
+      engagement: {
+        format: "Monthly brand workshop + creative review",
+        cadence: "Monthly deep session",
+        comp: "0.3% equity, 2-yr vest"
+      },
+      previousBoards: "4 active advisory roles in DTC and hospitality."
+    },
+    {
+      id: 6,
+      name: "Daniel Hayashi",
+      title: "Two-time founder · raised $80M across two companies",
+      tagline: "I'll save you nine months. The price is honesty in both directions.",
+      categories: ["growth", "finance"],
+      tags: ["Fundraising", "Pitch", "Seed→Series B", "Storytelling"],
+      compType: "equity",
+      avatarColor: "#8b3a26",
+      experience: "12 yrs",
+      timeCommit: "5 hrs/mo",
+      rate: "0.4% equity",
+      bio: "I've raised $80M across two companies — one a fintech that failed quietly, one a B2B platform that's still alive and well. Fundraising is the most expensive education in the world, and I've already paid for it. I help founders craft narratives investors actually engage with and avoid the deck templates everyone else uses.",
+      idealFit: "Founders preparing for seed through Series B. Especially helpful for second-time founders who know the basics but want a sparring partner. Not great for very early ideation — I'm a runway and storytelling person.",
+      engagement: {
+        format: "Weekly 45-min calls during fundraise, monthly otherwise",
+        cadence: "Flexible, fundraise-driven",
+        comp: "0.4% equity, 3-yr vest"
+      },
+      previousBoards: "Currently 3 advisory boards."
+    }
+  ];
+
+  const initials = name => name.split(" ").map(n => n[0]).join("").slice(0, 2);
+  const compLabel = type => type === "cash" ? "Cash" : "Equity";
+
+  const state = {
+    shortlist: new Set(),
+    passed: new Set(),
+    filter: "all"
+  };
+
+  const cardStack = document.getElementById("cardStack");
+  const shortlistList = document.getElementById("shortlistList");
+  const shortlistCount = document.getElementById("shortlistCount");
+  const reachOutBtn = document.getElementById("reachOutBtn");
+
+  function renderCards() {
+    const visible = advisors.filter(a => {
+      if (state.filter === "all") return true;
+      if (state.filter === "equity") return a.compType === "equity";
+      if (state.filter === "cash") return a.compType === "cash";
+      return a.categories.includes(state.filter);
+    });
+
+    cardStack.innerHTML = visible.map(a => `
+      <article class="card ${state.shortlist.has(a.id) ? 'shortlisted' : ''} ${state.passed.has(a.id) ? 'passed' : ''}" data-id="${a.id}">
+        <div class="card-top" onclick="openModal(${a.id})">
+          <div class="avatar" style="background:${a.avatarColor}">${initials(a.name)}</div>
+          <div>
+            <div class="card-name">${a.name}</div>
+            <div class="card-title">${a.title}</div>
+          </div>
+        </div>
+        <div class="card-body" onclick="openModal(${a.id})">
+          <div class="card-tagline">"${a.tagline}"</div>
+          <div class="tag-row">
+            ${a.tags.slice(0, 3).map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          <div class="card-meta">
+            <div class="meta-item">
+              <span class="meta-label">Time</span>
+              <span class="meta-value">${a.timeCommit}</span>
+            </div>
+            <div class="meta-item" style="text-align:right">
+              <span class="meta-label">${compLabel(a.compType)}</span>
+              <span class="meta-value">${a.rate}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="card-action pass" onclick="passCard(${a.id}, event)">
+            ${state.passed.has(a.id) ? '↺ Undo' : '✕ Pass'}
+          </button>
+          <button class="card-action shortlist" onclick="toggleShortlist(${a.id}, event)">
+            ${state.shortlist.has(a.id) ? '✓ Shortlisted' : '★ Shortlist'}
+          </button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function renderShortlist() {
+    if (state.shortlist.size === 0) {
+      shortlistList.innerHTML = `<div class="shortlist-empty">Shortlist advisors as you browse. Reach out to a curated few when you're ready.</div>`;
+      reachOutBtn.disabled = true;
+    } else {
+      shortlistList.innerHTML = Array.from(state.shortlist).map(id => {
+        const a = advisors.find(x => x.id === id);
+        return `
+          <div class="shortlist-item">
+            <div class="avatar" style="background:${a.avatarColor}">${initials(a.name)}</div>
+            <div>
+              <div class="shortlist-name">${a.name}</div>
+              <div class="shortlist-role">${a.title.split("·")[0].trim()}</div>
+            </div>
+            <button class="shortlist-remove" onclick="toggleShortlist(${a.id})">&times;</button>
+          </div>
+        `;
+      }).join("");
+      reachOutBtn.disabled = false;
+    }
+    shortlistCount.textContent = state.shortlist.size;
+  }
+
+  function toggleShortlist(id, event) {
+    if (event) event.stopPropagation();
+    if (state.shortlist.has(id)) {
+      state.shortlist.delete(id);
+      showToast("Removed from shortlist", "");
+    } else {
+      state.shortlist.add(id);
+      state.passed.delete(id);
+      showToast(`${advisors.find(a => a.id === id).name.split(" ")[0]} added to shortlist`, "sage");
+    }
+    renderCards();
+    renderShortlist();
+  }
+
+  function passCard(id, event) {
+    if (event) event.stopPropagation();
+    if (state.passed.has(id)) {
+      state.passed.delete(id);
+    } else {
+      state.passed.add(id);
+      state.shortlist.delete(id);
+    }
+    renderCards();
+    renderShortlist();
+  }
+
+  function openModal(id) {
+    const a = advisors.find(x => x.id === id);
+    const modal = document.getElementById("modalContent");
+    modal.innerHTML = `
+      <div class="modal-header">
+        <div class="modal-top">
+          <div class="avatar" style="background:${a.avatarColor}">${initials(a.name)}</div>
+          <div>
+            <div class="modal-name">${a.name}</div>
+            <div class="modal-title">${a.title}</div>
+          </div>
+        </div>
+        <div class="modal-tagline">"${a.tagline}"</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <div class="section-label">About</div>
+          <div class="section-content">${a.bio}</div>
+        </div>
+
+        <div class="modal-section">
+          <div class="section-label">Ideal Fit</div>
+          <div class="section-content">${a.idealFit}</div>
+        </div>
+
+        <div class="modal-section">
+          <div class="section-label">Areas of Focus</div>
+          <div class="tag-row">
+            ${a.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="section-label">How I Engage</div>
+          <div class="engagement-grid">
+            <div class="engagement-item">
+              <div class="engagement-label">Format</div>
+              <div class="engagement-value">${a.engagement.format}</div>
+            </div>
+            <div class="engagement-item">
+              <div class="engagement-label">Cadence</div>
+              <div class="engagement-value">${a.engagement.cadence}</div>
+            </div>
+            <div class="engagement-item">
+              <div class="engagement-label">Compensation</div>
+              <div class="engagement-value">${a.engagement.comp}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="section-label">Current Boards</div>
+          <div class="section-content">${a.previousBoards}</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal()">Keep Browsing</button>
+        <button class="btn" onclick="toggleShortlist(${a.id}); closeModal();">
+          ${state.shortlist.has(a.id) ? 'Remove from Shortlist' : '★ Add to Shortlist'}
+        </button>
+        <button class="btn btn-primary" onclick="openComposer(${a.id})">Send a Message</button>
+      </div>
+    `;
+    document.getElementById("modalOverlay").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modalOverlay").classList.remove("open");
+  }
+
+  function openComposer(id) {
+    const a = advisors.find(x => x.id === id);
+    const modal = document.getElementById("modalContent");
+    modal.innerHTML = `
+      <div class="modal-header" style="padding-bottom:24px">
+        <div class="modal-top" style="margin-bottom:0">
+          <div class="avatar" style="background:${a.avatarColor}">${initials(a.name)}</div>
+          <div>
+            <div class="modal-name" style="font-size:28px">Reach out to ${a.name.split(" ")[0]}</div>
+            <div class="modal-title">A first message — tell ${a.name.split(" ")[0]} who you are and why you're reaching out.</div>
+          </div>
+        </div>
+      </div>
+      <div class="composer">
+        <div class="composer-meta">
+          <strong>Tip:</strong> The advisors who reply most often are the ones who can immediately see why you're a fit. Mention your stage, what you're wrestling with, and why you chose them specifically.
+        </div>
+
+        <label>Subject</label>
+        <input type="text" placeholder="e.g., Brightleaf — looking for a finance advisor as we approach our first $5M year" />
+
+        <label>Your Message</label>
+        <textarea placeholder="Hi ${a.name.split(' ')[0]} — I'm Maya, founder of Brightleaf, a sustainable home goods brand at $3M ARR. We're approaching profitability and trying to decide whether to raise or stay bootstrapped. Your background at Patagonia caught my eye because..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="openModal(${a.id})">Back</button>
+        <button class="btn btn-primary" onclick="sendMessage(${a.id})">Send Message</button>
+      </div>
+    `;
+  }
+
+  function sendMessage(id) {
+    const a = advisors.find(x => x.id === id);
+    const modal = document.getElementById("modalContent");
+    modal.innerHTML = `
+      <div class="success">
+        <div class="success-mark">✓</div>
+        <div class="success-title">Your message is on its way to ${a.name.split(" ")[0]}.</div>
+        <div class="success-body">Most advisors respond within 48 hours. If ${a.name.split(" ")[0]} thinks it's a fit, you'll be invited to schedule a 30-minute intro call — at no cost.</div>
+        <button class="btn btn-primary" style="margin-top:32px;max-width:240px" onclick="closeModal()">Keep Browsing</button>
+      </div>
+    `;
+  }
+
+  function showToast(text, mark) {
+    const toast = document.getElementById("toast");
+    document.getElementById("toastText").textContent = text;
+    document.getElementById("toastMark").className = "toast-mark " + (mark || "");
+    toast.classList.add("show");
+    clearTimeout(window._toastT);
+    window._toastT = setTimeout(() => toast.classList.remove("show"), 2400);
+  }
+
+  document.querySelectorAll(".filter-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      state.filter = chip.dataset.filter;
+      renderCards();
+    });
+  });
+
+  document.getElementById("modalOverlay").addEventListener("click", e => {
+    if (e.target.id === "modalOverlay") closeModal();
+  });
+
+  reachOutBtn.addEventListener("click", () => {
+    showToast(`Opened drafts for ${state.shortlist.size} advisors`, "sage");
+  });
+
+  renderCards();
+  renderShortlist();
+</script>
+
+</body>
+</html>
